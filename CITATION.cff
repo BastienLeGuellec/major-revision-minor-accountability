@@ -6,7 +6,7 @@ authors:
     given-names: Bastien
     affiliation: CHU Lille
   - family-names: Kim
-    given-names: Su-Hwan
+    given-names: Su Hwan
     affiliation: Technical University of Munich
   - family-names: Bentegeac
     given-names: Raphael
@@ -16,5 +16,5 @@ authors:
     affiliation: CHU Lille
 repository-code: "https://github.com/BastienLeGuellec/major-revision-minor-accountability"
 license: MIT
-date-released: 2026-10-23
-version: "1.0.0"
+date-released: 2026-12-14
+version: "1.1.0"

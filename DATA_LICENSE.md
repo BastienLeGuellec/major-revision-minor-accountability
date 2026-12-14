@@ -8,6 +8,10 @@ The article texts are not distributed in this repository. `papers/corpus.csv` id
 
 The flaw-injected texts that the script also builds are adaptations in which one passage was replaced by a language model so that the text contains a deliberate, serious methodological or statistical flaw. **They do not describe the studies as they were conducted or published, and the original authors did not write the altered passages.** The replaced passage and its replacement are recorded in the `flaw_location` field of `results/exp2_injections.jsonl`.
 
+## Preprints and human reviewer reports
+
+Neither is distributed here. `papers/preprints.csv` and `results/human_baseline_preprints.csv` identify the preprints by DOI, with the license recorded by each server. The human reports are public, in the peer review files of Nature Portfolio journals, the review histories of PLOS journals and the public reviews of eLife. The `human_llm_*` files contain only lists of concerns written by a language model from those reports.
+
 ## Model outputs (`results/`)
 
 Reviews, decisions, flaw descriptions and quality judgments generated for this study are released under CC BY 4.0 by the study authors. The `flaw_location` field quotes short passages of the original articles, under their CC BY licenses.

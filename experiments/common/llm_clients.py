@@ -152,3 +152,27 @@ def _call_openrouter(model, system, prompt, max_tokens, temperature, reasoning_e
             f"reasoning_chars={len(reasoning)})"
         )
     return content
+
+
+def decisions(model, state, questions, timeout=120, retries=4):
+    """Ask an OpenRouter decisions model (a System One model such as
+    typesafe/jev-1.13) typed questions about `state`. These models return
+    choices and probabilities, not text, and cannot be called through
+    review(). Returns the parsed JSON response (answers, usage, model).
+    """
+    import time
+
+    import requests
+
+    for attempt in range(retries):
+        resp = requests.post(
+            "https://openrouter.ai/api/alpha/decisions",
+            headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
+            json={"model": model, "state": state, "questions": questions},
+            timeout=timeout,
+        )
+        if resp.status_code == 200:
+            return resp.json()
+        if resp.status_code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
+            raise RuntimeError(f"{model}: HTTP {resp.status_code}: {resp.text[:300]}")
+        time.sleep(float(resp.headers.get("retry-after", 2 ** (attempt + 1))))

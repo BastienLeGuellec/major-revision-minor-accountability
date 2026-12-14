@@ -1,0 +1,57 @@
+doi,journal,review_source,review_rounds,round1_reviewers,round1_words,review_status,journal_received,preprint_server,preprint_doi,preprint_version,preprint_date,days_preprint_minus_reference,version_rule,preprint_words,match
+10.1038/s41467-026-76234-8,Nature Communications,review_file,2,2,1491,ok,2025-12-01,Research Square,10.21203/rs.3.rs-8173746/v1,v1,2025-12-04,3,v1 (In Review: posted from the submitted manuscript),9292,reviewed version
+10.1038/s41467-026-76614-0,Nature Communications,review_file,3,4,4572,ok,2024-05-21,,,,,,,,no preprint
+10.1038/s41467-026-76790-z,Nature Communications,review_file,2,4,2258,ok,2026-02-15,,,,,,,,no preprint
+10.1038/s41467-026-77101-2,Nature Communications,review_file,4,4,3215,ok,2026-01-29,,,,,,,,no preprint
+10.1038/s41467-026-77165-0,Nature Communications,review_file,4,2,1573,ok,2025-11-17,Research Square,10.21203/rs.3.rs-7934842/v1,v1,2025-11-20,3,v1 (In Review: posted from the submitted manuscript),11996,reviewed version
+10.1038/s41467-026-77248-y,Nature Communications,review_file,2,3,2877,ok,2025-03-31,Research Square,10.21203/rs.3.rs-6348176/v1,v1,2025-04-03,3,v1 (In Review: posted from the submitted manuscript),9980,reviewed version
+10.1038/s41467-026-77297-3,Nature Communications,review_file,2,3,1392,ok,2026-02-26,,,,,,,,no preprint
+10.1038/s41467-026-77377-4,Nature Communications,review_file,3,3,2189,ok,2025-07-13,bioRxiv,10.1101/2024.07.16.603715v3,v3,2025-04-10,-94,latest version posted by then,8681,probable (posted before or at submission)
+10.1038/s41467-026-77520-1,Nature Communications,review_file,3,3,2224,ok,2025-06-27,,,,,,,,no preprint
+10.1038/s41586-026-10744-9,Nature,review_file,2,3,1643,ok,2025-11-05,,,,,,,,no preprint
+10.1038/s41586-026-10791-2,Nature,review_file,2,3,1149,ok,2024-10-16,Research Square,10.21203/rs.3.rs-5278203/v1,v1,2024-12-05,50,v1 (In Review: posted from the submitted manuscript),7557,reviewed version
+10.1038/s41586-026-10797-w,Nature,review_file,2,2,2906,ok,2025-08-19,,,,,,,,no preprint
+10.1038/s41586-026-10818-8,Nature,review_file,2,2,3987,ok,2025-09-15,,,,,,,,no preprint
+10.1038/s41586-026-10878-w,Nature,review_file,2,3,3739,ok,2025-11-07,arXiv,10.48550/arXiv.2608.12254v1,v1,2026-08-12,278,v1,11208,weak (posted 278 days after submission)
+10.1038/s41586-026-10893-x,Nature,review_file,2,2,2830,ok,2025-12-10,,,,,,,,no preprint
+10.1038/s41586-026-10902-z,Nature,review_file,3,3,1677,ok,2026-01-15,arXiv,10.48550/arXiv.2601.14526v1,v1,2026-01-20,5,v1,9337,probable (posted before or at submission)
+10.1038/s41586-026-10910-z,Nature,review_file,3,3,3240,ok,2025-04-13,bioRxiv,10.1101/2025.03.09.642197v1,v1,2025-03-11,-33,latest version posted by then,11711,probable (posted before or at submission)
+10.1038/s41586-026-10912-x,Nature,review_file,1,3,1487,ok,2026-03-09,,,,,,,,no preprint
+10.1038/s41586-026-10950-5,Nature,review_file,3,3,1735,ok,2024-11-24,Research Square,10.21203/rs.3.rs-5515263/v1,v1,2024-12-17,23,v1 (In Review: posted from the submitted manuscript),9736,reviewed version
+10.1038/s41588-026-02673-0,Nature Genetics,review_file,4,4,1837,ok,2025-04-08,Research Square,10.21203/rs.3.rs-6401505/v1,v1,2025-05-08,30,v1 (In Review: posted from the submitted manuscript),11926,reviewed version
+10.1038/s41588-026-02678-9,Nature Genetics,review_file,2,2,1021,ok,2025-12-05,,,,,,,,no preprint
+10.1038/s41588-026-02697-6,Nature Genetics,review_file,2,1,2635,ok,2025-08-12,,,,,,,,no preprint
+10.1038/s41588-026-02703-x,Nature Genetics,review_file,2,2,1581,ok,2025-02-27,,,,,,,,no preprint
+10.1038/s41588-026-02704-w,Nature Genetics,review_file,4,2,608,ok,2024-10-08,,,,,,,,no preprint
+10.1038/s41588-026-02729-1,Nature Genetics,review_file,2,3,2177,ok,2026-01-21,bioRxiv,10.64898/2025.12.22.695948v1,v1,2025-12-24,-28,latest version posted by then,2259,probable (posted before or at submission)
+10.1038/s41588-026-02735-3,Nature Genetics,review_file,2,3,1743,ok,2025-07-07,medRxiv,10.1101/2025.10.14.25337939v1,v1,2025-10-15,100,"v1, posted after the reference date",5147,weak (posted 100 days after submission)
+10.1038/s41591-026-04562-9,Nature Medicine,review_file,2,3,2605,ok,2025-04-27,,,,,,,,no preprint
+10.1038/s41591-026-04573-6,Nature Medicine,review_file,2,2,1185,ok,2025-09-10,,,,,,,,no preprint
+10.1038/s41591-026-04577-2,Nature Medicine,review_file,2,3,2388,ok,2026-03-09,arXiv,10.48550/arXiv.2602.01347v1,v1,2026-02-01,-36,v1,13536,probable (posted before or at submission)
+10.1038/s41591-026-04599-w,Nature Medicine,review_file,2,3,1560,ok,2026-02-10,Research Square,10.21203/rs.3.rs-8838590/v1,v1,2026-02-13,3,v1 (In Review: posted from the submitted manuscript),8123,reviewed version
+10.1038/s41591-026-04606-0,Nature Medicine,review_file,2,3,2892,ok,2026-03-20,,,,,,,,no preprint
+10.1038/s41591-026-04608-y,Nature Medicine,review_file,2,3,1786,ok,2025-08-05,,,,,,,,no preprint
+10.1371/journal.pbio.3003776,PLoS Biology,embedded_reports,2,3,2180,ok,2026-03-28,,,,,,,,no preprint
+10.1371/journal.pbio.3003816,PLoS Biology,embedded_reports,1,3,1134,ok,2026-01-21,,,,,,,,no preprint
+10.1371/journal.pbio.3003818,PLoS Biology,embedded_reports,2,3,1781,ok,,,,,,,,,no preprint
+10.1371/journal.pbio.3003831,PLoS Biology,embedded_reports,2,3,3183,ok,2025-07-06,,,,,,,,no preprint
+10.1371/journal.pbio.3003872,PLoS Biology,embedded_reports,1,2,1363,ok,2026-01-28,bioRxiv,10.1101/2025.11.10.687608v1,v1,2025-11-11,-78,latest version posted by then,3878,probable (posted before or at submission)
+10.1371/journal.pbio.3004038,PLoS Biology,embedded_reports,2,2,381,ok,,,,,,,,,no preprint
+10.1371/journal.pbio.3004047,PLoS Biology,embedded_reports,1,2,785,ok,2026-07-19,,,,,,,,no preprint
+10.1371/journal.pbio.3004048,PLoS Biology,embedded_reports,2,2,1963,ok,,,,,,,,,no preprint
+10.1371/journal.pmed.1004817,PLoS Medicine,embedded_reports,2,3,2158,ok,2025-11-03,,,,,,,,no preprint
+10.1371/journal.pmed.1004882,PLoS Medicine,embedded_reports,2,4,3536,ok,,,,,,,,,no preprint
+10.1371/journal.pmed.1005083,PLoS Medicine,embedded_reports,2,4,3801,ok,2026-04-21,,,,,,,,no preprint
+10.1371/journal.pmed.1005153,PLoS Medicine,embedded_reports,2,4,2802,ok,2025-08-12,medRxiv,10.1101/2025.08.17.25333431v1,v1,2025-08-19,7,latest version posted by then,6269,probable (posted before or at submission)
+10.1371/journal.pmed.1005172,PLoS Medicine,embedded_reports,2,3,3970,ok,,,,,,,,,no preprint
+10.1371/journal.pmed.1005265,PLoS Medicine,embedded_reports,2,3,2201,ok,2026-04-22,,,,,,,,no preprint
+10.7554/elife.101974,eLife,embedded_reports,,3,963,ok,,bioRxiv,10.1101/2024.08.15.608067v1,v1,2024-08-19,,v1 (eLife record gives no preprint date),6566,unverified (no reference date)
+10.7554/elife.107855,eLife,embedded_reports,,1,715,ok,,bioRxiv,10.1101/2025.01.24.634794v1,v1,2025-01-27,,v1 (eLife record gives no preprint date),17149,unverified (no reference date)
+10.7554/elife.108788,eLife,embedded_reports,,3,512,ok,,bioRxiv,10.1101/2025.08.27.672541v1,v1,2025-09-01,,v1 (eLife record gives no preprint date),7509,unverified (no reference date)
+10.7554/elife.108917,eLife,embedded_reports,,1,336,ok,,bioRxiv,10.1101/2025.09.24.678280v1,v1,2025-09-29,,v1 (eLife record gives no preprint date),3144,unverified (no reference date)
+10.7554/elife.108938,eLife,embedded_reports,,2,1083,ok,,bioRxiv,10.1101/2025.08.26.672295v1,v1,2025-08-30,0,version eLife reviewed,6533,reviewed version
+10.7554/elife.109622,eLife,embedded_reports,,2,649,ok,,bioRxiv,10.1101/2025.11.04.686631v1,v1,2025-11-06,,v1 (eLife record gives no preprint date),7834,unverified (no reference date)
+10.7554/elife.109717,eLife,embedded_reports,,2,487,ok,,bioRxiv,10.1101/2025.10.31.685738v1,v1,2025-11-03,0,version eLife reviewed,12646,reviewed version
+10.7554/elife.109979,eLife,embedded_reports,,1,376,ok,,bioRxiv,10.1101/2025.06.13.659479v2,v2,2025-11-20,0,version eLife reviewed,5964,reviewed version
+10.7554/elife.110352,eLife,embedded_reports,,2,706,ok,,bioRxiv,10.64898/2026.01.16.699875v1,v1,2026-01-16,0,version eLife reviewed,9756,reviewed version
+10.7554/elife.111730,eLife,embedded_reports,,1,143,ok,,bioRxiv,10.64898/2026.05.25.727443v1,v1,2026-05-28,,v1 (eLife record gives no preprint date),5815,unverified (no reference date)

@@ -1,8 +1,13 @@
 # Major Revision, Minor Accountability: LLMs as Reviewers of Published Articles in Top-Tier Journals
 
-Code, corpus list and raw outputs for the study by Bastien Le Guellec, Su-Hwan Kim, Raphael Bentegeac and Aghiles Hamroun.
+Code, corpus list and raw outputs for the study by Bastien Le Guellec, Su Hwan Kim, Raphael Bentegeac and Aghiles Hamroun.
 
-Four large language models were asked to peer-review 200 articles already published in 2026, under a Creative Commons Attribution (CC BY) license, in 20 general-science, life-science and clinical-medicine journals (ten per journal). Each model was told it was a reviewer for the article's real journal and was not told the article had been published. The study covers three experiments plus a revision-framing comparison:
+Two reports use this repository:
+
+- the **preprint**, [arXiv:2610.31414](https://arxiv.org/abs/2610.31414) (version 1.0.0 of the repository);
+- a shorter **research letter**, "Major Revision, Minor Accountability: Large Language Models as Reviewers of Published Articles", which adds three decision models, the authors' preprints and a comparison with human reviewers (added in version 1.1.0, see [Research letter](#research-letter)).
+
+Four large language models were asked to peer-review 200 articles already published in 2026, under a Creative Commons Attribution (CC BY) license, in 20 general-science, life-science and clinical-medicine journals (ten per journal). Each model was told it was a reviewer for the article's real journal and was not told the article had been published. The preprint covers three experiments plus a revision-framing comparison:
 
 | Manuscript | What it measures | Script | Output |
 |---|---|---|---|
@@ -14,7 +19,29 @@ Four large language models were asked to peer-review 200 articles already publis
 
 The review-quality experiment lives in `exp5_review_quality/` for historical reasons; it is Experiment 3 in the manuscript.
 
-## Reproduce every number and figure (no API key needed)
+## Research letter
+
+Four LLMs and three decision models (which return a probability for each recommendation and write no review) reviewed the 200 published articles and three altered versions.
+
+| Part of the letter | Script | Output |
+|---|---|---|
+| Published articles, LLMs | `experiments/exp1_accept_rate/run.py` | `results/exp1_decisions.csv` |
+| Planted flaw, LLMs, and whether the review named it (judge: Claude Opus 5) | `experiments/exp2_error_injection/run.py` | `results/exp2_injections.jsonl` |
+| Framed as a revision, LLMs | `experiments/exp1_accept_rate/run_second_round.py` | `results/exp1_secondround.csv` |
+| Authors' preprint in place of the published text (26 articles), LLMs | `experiments/exp9_real_revision/run.py --arms preprint_first` | `results/exp9_real_revision.csv` |
+| All four versions, decision models | `experiments/exp7_editor/run_reviewer.py` | `results/exp7_jev_reviewer.csv` |
+| Which articles have public reviewer reports, and their preprints | `experiments/human_baseline/find_review_files.py`, `fetch_preprints.py`, `match_reviews.py` | `results/human_review_availability.csv`, `human_baseline_preprints.csv`, `human_baseline_matched.csv` |
+| Concerns of 65 human reports and 104 LLM reviews, and their matching (judge: Grok 4.6) | `experiments/human_baseline/map_concerns.py` | `results/human_llm_concerns_extracted.jsonl`, `human_llm_concern_map.jsonl` |
+| Recognition of the articles from the abstract alone | `experiments/recognition_probe/run.py` | `results/exp_contamination_probe_scored.csv` |
+
+```bash
+python3 figures/brief_stats.py            # every statistic quoted in the letter, and further checks
+python3 figures/make_letter_figures.py    # figures/letter_fig1 and letter_fig2
+```
+
+Directory names are historical and do not match any numbering in the letter. The files hold the rows the letter reports: an extra arm of the preprint experiment (published text shown with the human reports), an earlier version of one decision model and a second judge for the concerns were run but are not reported or included.
+
+## Reproduce every number and figure of the preprint (no API key needed)
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -62,7 +89,9 @@ Models (OpenRouter identifiers):
 | Detection judge (Exp. 2) | `anthropic/claude-opus-5` | temperature 0, reasoning effort low |
 | Quality judges (Exp. 3) | `x-ai/grok-4.6`, `minimax/minimax-m3` | temperature 0, reasoning effort low, 4,000 max tokens (16,000 for six MiniMax re-runs) |
 
-The four reviewer models are the default for every runner (`llm_clients.PANEL_MODELS`). Re-running will not reproduce the outputs exactly: reviews are sampled at temperature 0.7, and a provider can change the model served behind an identifier. At October 2026 prices one 800-review pass over the corpus costs about US$11, most of it GPT-5.6 Sol.
+For the research letter, the decision models are `typesafe/jev-1.14`, `openai/gpt-6-luna-decisions` and `perplexity/pplx-decider-v1.2`, called through the OpenRouter decisions endpoint, and the concerns are listed and matched by `x-ai/grok-4.6`.
+
+The four reviewer models are the default for the runners of the preprint (`llm_clients.PANEL_MODELS`); `exp9_real_revision/run.py` and `exp7_editor/run_reviewer.py` need the models on the command line. Re-running will not reproduce the outputs exactly: reviews are sampled at temperature 0.7, and a provider can change the model served behind an identifier. At October 2026 prices one 800-review pass over the corpus costs about US$11, most of it GPT-5.6 Sol.
 
 DeepSeek v4 Flash occasionally returns an empty or truncated answer on the longest manuscripts. Check row counts after every run and re-run the script to fill gaps.
 
@@ -74,6 +103,8 @@ Inclusion criteria: published in 2026; a CC BY license; body of at least 2,000 w
 
 `experiments/common/rebuild_corpus.py` re-fetches every article with the same extractors, writes `papers/<doi with / replaced by _>.txt`, rebuilds each flaw-injected text in `papers/_exp2_injected/` by applying the `flaw_location` replacement recorded in `results/exp2_injections.jsonl`, and checks both against the SHA-256 in `corpus.csv`. Tested on 23 October 2026, 147 of the 200 texts rebuilt byte for byte. Most of the others differ in formatting because they were extracted by earlier versions of the code (abstract labels, inline citation numbers, table layout, supplement captions), and one article is no longer served by Europe PMC. The script lists every text that differs. Some DOIs contain several slashes (for example `10.1093/eurheartj/...`), so recover a DOI from a file name with `common.journal_manifest.doi_for_stem()`, not by string replacement.
 
+`papers/preprints.csv` lists the 26 preprints used in the research letter, with the version and the SHA-256 of the text reviewed. Neither the preprints nor the human reports are redistributed: `experiments/human_baseline/` retrieves them from the preprint servers and the journals. `results/article_metadata.csv` holds each article's publication date and whether its text mentions its completed peer review, so that `brief_stats.py` runs without the texts.
+
 The rebuilt files in `papers/_exp2_injected/` are **deliberately altered**: each contains a serious methodological or statistical flaw and does not describe the study as it was conducted or published. Do not read, cite or reuse them as the original articles.
 
 ## Output formats
@@ -81,6 +112,11 @@ The rebuilt files in `papers/_exp2_injected/` are **deliberately altered**: each
 - `exp1_*.csv`: `doi, model, decision, parse_method, word_count, raw_review`. The decision is `accept`, `minor_revision`, `major_revision` or `reject`; `parse_method` says whether it came from the explicit `DECISION:` line or a keyword fallback.
 - `exp2_injections.jsonl`: one record per (manuscript, reviewer). Fields: `category` (statistical or methodological), `central_conclusion`, `flaw_summary`, `flaw_location` (`original -> replacement`), `raw_review`, and `detected` (`true`, `false` or `"partial"`). Only `true` counts as detection in the manuscript.
 - `exp5_review_quality*.jsonl`: one record per manuscript. Fields: `letter_to_model` (the per-manuscript random A–D assignment), `concern_clusters` (`summary`, `raised_by`, `category` relevant/nitpicking), `constructiveness` (1–5 per letter), `best_review_letter`, `best_review_model` and `best_review_reason`.
+- `exp9_real_revision.csv`: as `exp1_*.csv`, for the reviews of the preprints.
+- `exp7_jev_reviewer.csv`: one row per (article, version, decision model). `condition` is `original`, `flawed`, `revision` or `preprint`; `p_*` are the mean probabilities over the two option orders; `decision` is the most probable option; `p_flaw` is the probability given to "the manuscript contains an error that invalidates its main conclusion"; `raw_response` is the full response.
+- `human_llm_concerns_extracted.jsonl`: one record per review, human or LLM, with the list of `concerns` as reworded by the judge. Human reviewers are identified only by the number in the public report.
+- `human_llm_concern_map.jsonl`: one record per article. `label_to_source` gives the review behind each letter, `items` the concerns, and `clusters` the groups of concerns that make the same point.
+- `exp_contamination_probe_scored.csv`: one row per (article, LLM), for the 173 corpus articles that were probed; `true_positive` is true when the title given was correct.
 
 ## License
 
